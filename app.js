@@ -883,7 +883,7 @@ function pageReceive() {
     <div class="qrbox">${qrSvg(addr)}<div class="qrlogo">${avatar(S.name, S.address, 40)}</div></div>
     <div class="mono addr">${esc(addr.slice(0, 6))}<span class="mu">${esc(addr.slice(6, -6))}</span>${esc(addr.slice(-6))}</div>
     <div style="display:flex;gap:8px;justify-content:center"><button class="btn" id="copy">${ic('copy', 16)}${t('COPY_ADDRESS')}</button></div>
-   </div>${WEB ? '' : `
+   </div>${WEB ? webMineCard() : `
    <div class="ctitle" style="margin:6px 2px 0"><b>${t('OTHER_WAYS')}</b></div>
    <div class="ways">
     <div class="way" data-p="market"><div class="hic c-ac">${ic('store', 18)}</div><div><b>${t('WAY_MARKET')}</b><div class="mu sm">${t('WAY_MARKET_HINT')}</div></div></div>
@@ -903,7 +903,8 @@ function pageReceive() {
             toast(t('ADDRESS_SELECTED'));
         }
     };
-    document.querySelectorAll('.way').forEach(w => w.onclick = () => go(w.dataset.p));
+    bindWebMine();
+    document.querySelectorAll('.way[data-p]').forEach(w => w.onclick = () => go(w.dataset.p));
 }
 // ---------- QR: из фото и с камеры ----------
 /** Адрес из текста QR: сам адрес или «cynix:АДРЕС…». */
@@ -1891,6 +1892,25 @@ function pageSettings() {
         toast(r.ok ? t(on ? 'SET_NOTIFY_OFF' : 'SET_NOTIFY_ON') : (r.text || t('ERR_GENERIC')));
     };
 }
+/** Майнинг на сайте (J-142): отдельная страница без ключей, ей передаётся только адрес. Кнопка есть, пока
+ *  сеть сама говорит, что телефону это по силам. */
+let webMine = false;
+async function loadWebMine() {
+    if (!WEB?.mine)
+        return;
+    const r = await fetch(new URL('api/status', new URL(WEB.gateway || '.', location.href))).then(x => x.json()).catch(() => null);
+    const was = webMine;
+    if (r)
+        webMine = r.ok === true && r.phone_mining === true;
+    if (was !== webMine && (S.page === 'receive' || S.page === 'settings') && S.address)
+        PAGES[S.page]();
+}
+const webMineCard = () => webMine ? `<div class="way" id="wmine"><div class="hic c-ac">${ic('pick', 18)}</div><div><b>${t('WAY_MINING')}</b><div class="mu sm">${t('WEB_MINE_HINT')}</div></div></div>` : '';
+function bindWebMine() {
+    const el = document.getElementById('wmine');
+    if (el)
+        el.onclick = () => window.open(new URL(WEB.mine, location.href).href + `#${S.address.toUpperCase()}/${curLang}`, '_blank', 'noopener');
+}
 function webSettings() {
     const dark = document.body.classList.contains('dark');
     $('page').innerHTML = `<div class="card"><b>${t('WEB_COPY')}</b><div class="mu sm" style="margin:6px 0 10px">${t('WEB_CACHE_WARN')}</div>
@@ -1900,7 +1920,9 @@ function webSettings() {
    <div class="card"><div class="row"><span>${t('NETWORK')}</span><b>${esc(netName())}</b></div>
     ${WEB.blocks ? `<div class="row"><span>${t('WEB_BLOCKS')}</span><a class="link" href="${esc(WEB.blocks)}" target="_blank" rel="noopener">${esc(new URL(WEB.blocks).host)}</a></div>` : ''}
     <div class="row"><span>${t('LOG_OUT_WALLET')}</span><button class="gh" id="out">${t('LOG_OUT')}</button></div></div>
+   ${webMineCard()}
    <div class="card mu sm">${t('WEB_SMALL_SUMS')}</div>`;
+    bindWebMine();
     $('td').onclick = () => { setTheme('dark'); webSettings(); };
     $('tl').onclick = () => { setTheme('light'); webSettings(); };
     $('out').onclick = logout;
@@ -1984,6 +2006,10 @@ loadLang(localStorage.getItem('lang') || (navigator.language.startsWith('ru') ? 
         return startMini();
     renderNav();
     start();
+    if (WEB) {
+        loadWebMine();
+        window.setInterval(loadWebMine, 600000);
+    }
     // Вернулись из мини-окна — сразу свежие показатели.
     window.addEventListener('focus', () => { if (S.address && !S.sending) {
         poll();

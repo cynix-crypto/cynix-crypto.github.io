@@ -441,6 +441,7 @@
  "WEB_COPY": "Wallet copy",
  "WEB_COPY_YES": "You have saved the file before",
  "WEB_COPY_NO": "File not saved yet",
+ "WEB_MINE_HINT": "Your phone or browser finds blocks, rewards go to this address",
  "WEB_BLOCKS": "Block explorer",
  "WEB_SMALL_SUMS": "The web wallet is handy for small amounts. Larger ones are safer in the Cynix app.",
  "WEB_ONLINE": "Connected to the network",
