@@ -1164,6 +1164,37 @@ function drawVaults() {
 const mhead = (title) => `<div class="ctitle"><div class="h">${title}</div><span class="link" id="cx">${ic('x')}</span></div>`;
 /** Новый сейф: сколько людей и сколько подписей — на выбор; людей впускают потом, по адресу сейфа. */
 function vaultCreate() {
+    modal(`${mhead(t('VAULT_CREATE_TITLE'))}
+   <div class="way" id="vopen" style="margin-bottom:10px"><div class="hic c-ac">${ic('plus', 18)}</div><div><b>${t('VAULT_KIND_OPEN')}</b><div class="mu sm">${t('VAULT_KIND_OPEN_HINT')}</div></div></div>
+   <div class="way" id="vfixed"><div class="hic c-ac">${ic('shield', 18)}</div><div><b>${t('VAULT_KIND_FIXED')}</b><div class="mu sm">${t('VAULT_KIND_FIXED_HINT')}</div></div></div>`, true);
+    $('cx').onclick = closeModal;
+    $('vopen').onclick = vaultCreateOpen;
+    $('vfixed').onclick = vaultCreateFixed;
+}
+/** Постоянный состав (SPEC 2.5): адреса и число подписей задаются сразу, в цепь ничего не пишется.
+ *  Так делается сейф фонда — адрес можно получить и до запуска сети. */
+function vaultCreateFixed() {
+    modal(`${mhead(t('VAULT_KIND_FIXED'))}
+   <div class="lbl">${t('VAULT_NAME')}</div><input class="inp" id="vn" maxlength="30" placeholder="${t('VAULT_NAME_HINT')}">
+   <div class="lbl">${t('VAULT_ADDRESSES')}</div><textarea class="inp mono" id="vkeys" rows="5" spellcheck="false" style="resize:vertical">${esc(S.address.toUpperCase())}\n</textarea>
+   <div class="lbl">${t('VAULT_HOW_MANY')}</div><input class="inp" id="vcount" type="number" min="1" max="7" value="2">
+   <div class="khint" style="margin-top:10px">${ic('info', 16)}<span id="vex">${t('VAULT_FIXED_HINT')}</span></div>
+   <div class="err" id="verr"></div><button class="btn" id="vgo" style="width:100%">${t('VAULT_CREATE')}</button>`, true);
+    $('cx').onclick = closeModal;
+    $('vgo').onclick = async () => {
+        const keys = $('vkeys').value.split(/[\s,;]+/).filter(Boolean).join(',');
+        const r = await call('wallet', `multi_create ${Number($('vcount').value) || 0} ${keys || '-'} ${$('vn').value.trim() || t('NAV_VAULT')}`);
+        if (!r.ok) {
+            $('verr').textContent = vaultWhy(r);
+            return;
+        }
+        modal(`${mhead(t('VAULT_FIXED_DONE'))}<div class="mu sm" style="margin-bottom:10px">${t('VAULT_FIXED_CHECK')}</div><div class="mono addr">${esc(r.address)}</div><button class="btn" id="vcopy" style="width:100%">${ic('copy', 16)}${t('COPY_ADDRESS')}</button>`, true);
+        $('cx').onclick = closeModal;
+        $('vcopy').onclick = async () => { await navigator.clipboard.writeText(r.address).catch(() => { }); toast(t('ADDRESS_COPIED')); };
+        loadVaults();
+    };
+}
+function vaultCreateOpen() {
     let limited = false, share = false, part = '1/2';
     modal(`${mhead(t('VAULT_CREATE_TITLE'))}
    <div class="lbl">${t('VAULT_NAME')}</div><input class="inp" id="vn" maxlength="30" placeholder="${t('VAULT_NAME_HINT')}">
@@ -1318,7 +1349,7 @@ function vaultPay(v) {
 function vaultSign(v, q) { vaultConfirm(v, q, `multi_sign ${q.id}`, yes(q.ready) || Number(q.signed) + 1 >= Number(v.need)); }
 function vaultWhy(r) {
     const m = { bad_address: 'ERR_BAD_ADDRESS', bad_amount: 'ERR_BAD_AMOUNT', not_enough_funds: 'VAULT_NOT_ENOUGH', same_request: 'VAULT_SAME', bad_request: 'VAULT_GONE', not_stored: 'VAULT_NOT_STORED', node_old: 'VAULT_NODE_OLD', timeout: 'VAULT_TIMEOUT',
-        bad_rule: 'VAULT_BAD_RULE', no_vault: 'VAULT_NONE', already_member: 'VAULT_ALREADY', vault_full: 'VAULT_FULL', not_member: 'VAULT_NOT_MEMBER' };
+        bad_rule: 'VAULT_BAD_RULE', bad_members: 'VAULT_BAD_MEMBERS', no_vault: 'VAULT_NONE', already_member: 'VAULT_ALREADY', vault_full: 'VAULT_FULL', not_member: 'VAULT_NOT_MEMBER' };
     return m[r.error] ? t(m[r.error]) : walletErr(r);
 }
 /** Последний взгляд перед подписью: адрес целиком. `last` — после неё перевод уходит в сеть. */

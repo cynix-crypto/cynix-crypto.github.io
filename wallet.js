@@ -126,28 +126,28 @@ let wasm_bindgen = (function(exports) {
             __wbg_getRandomValues_5d8c030b527203a6: function() { return handleError(function (arg0, arg1) {
                 globalThis.crypto.getRandomValues(getArrayU8FromWasm0(arg0, arg1));
             }, arguments); },
-            __wbg_now_cecda520afe1a6c9: function() {
+            __wbg_now_53bba5db9d59deb9: function() {
                 const ret = host.now();
                 return ret;
             },
-            __wbg_read_14251baf808dbc32: function(arg0, arg1, arg2) {
+            __wbg_read_dc86af4a552121c2: function(arg0, arg1, arg2) {
                 const ret = host.read(getStringFromWasm0(arg1, arg2));
                 var ptr1 = isLikeNone(ret) ? 0 : passArray8ToWasm0(ret, wasm.__wbindgen_malloc);
                 var len1 = WASM_VECTOR_LEN;
                 getDataViewMemory0().setInt32((arg0 >>> 0) + 4 * 1, len1, true);
                 getDataViewMemory0().setInt32((arg0 >>> 0) + 4 * 0, ptr1, true);
             },
-            __wbg_rpc_d4742f15d4226860: function() { return handleError(function (arg0, arg1, arg2) {
+            __wbg_rpc_22dc684e420a4362: function() { return handleError(function (arg0, arg1, arg2) {
                 const ret = host.rpc(getArrayU8FromWasm0(arg1, arg2));
                 const ptr1 = passArray8ToWasm0(ret, wasm.__wbindgen_malloc);
                 const len1 = WASM_VECTOR_LEN;
                 getDataViewMemory0().setInt32((arg0 >>> 0) + 4 * 1, len1, true);
                 getDataViewMemory0().setInt32((arg0 >>> 0) + 4 * 0, ptr1, true);
             }, arguments); },
-            __wbg_sleep_f40b0687cc4e99cb: function(arg0) {
+            __wbg_sleep_68b616f180ca5094: function(arg0) {
                 host.sleep(arg0 >>> 0);
             },
-            __wbg_write_990acdc4219f2601: function(arg0, arg1, arg2, arg3) {
+            __wbg_write_f3fb3bd5a515efc5: function(arg0, arg1, arg2, arg3) {
                 host.write(getStringFromWasm0(arg0, arg1), getArrayU8FromWasm0(arg2, arg3));
             },
             __wbindgen_init_externref_table: function() {
