@@ -8,7 +8,7 @@
   const files = {};
   for (let i = 0; i < localStorage.length; i++) { const k = localStorage.key(i); if (k.startsWith(KEY)) files[k.slice(KEY.length)] = unpack(localStorage.getItem(k)); }
 
-  const w = new Worker('worker.js'), wait = new Map();
+  const w = new Worker('worker.js' + new URL(document.currentScript.src).search), wait = new Map();
   let id = 0, broken = '';
   w.postMessage({ start: true, files, gateway: new URL(gateway || '.', location.href).href });
   w.onmessage = ({ data: m }) => {

@@ -1,6 +1,6 @@
 // Кошелёк (WebAssembly) в отдельном потоке: он ждёт ответов сети, а экран при этом не замирает.
 // Здесь только средства браузера: часы, пауза, файлы, запрос к шлюзу.
-importScripts('wallet.js');
+importScripts('wallet.js' + location.search); // ?v=… — номер сборки: иначе браузер смешает старые и новые файлы
 let files = {}, url = '', ready;
 let cell = null;
 try { cell = new Int32Array(new WebAssembly.Memory({ initial: 1, maximum: 1, shared: true }).buffer); } catch { /* пауза ниже — без него */ }
@@ -23,7 +23,7 @@ self.host = {
 };
 
 onmessage = async ({ data: m }) => {
-  if (m.start) { files = m.files; url = new URL('rpc', m.gateway).href; ready = wasm_bindgen({ module_or_path: 'wallet_bg.wasm' }); return; }
+  if (m.start) { files = m.files; url = new URL('rpc', m.gateway).href; ready = wasm_bindgen({ module_or_path: 'wallet_bg.wasm' + location.search }); return; }
   if (m.file) { if (m.data) files[m.file] = m.data; else delete files[m.file]; return; }
   let out;
   try { await ready; out = wasm_bindgen[m.fn](...m.args); }
