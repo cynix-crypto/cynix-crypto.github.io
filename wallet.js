@@ -137,6 +137,9 @@ let wasm_bindgen = (function(exports) {
                 getDataViewMemory0().setInt32((arg0 >>> 0) + 4 * 1, len1, true);
                 getDataViewMemory0().setInt32((arg0 >>> 0) + 4 * 0, ptr1, true);
             },
+            __wbg_remove_f38564fc1486895f: function(arg0, arg1) {
+                host.remove(getStringFromWasm0(arg0, arg1));
+            },
             __wbg_rpc_1b7f828b9f838ac7: function() { return handleError(function (arg0, arg1, arg2) {
                 const ret = host.rpc(getArrayU8FromWasm0(arg1, arg2));
                 const ptr1 = passArray8ToWasm0(ret, wasm.__wbindgen_malloc);
