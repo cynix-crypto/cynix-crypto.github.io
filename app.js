@@ -849,13 +849,16 @@ function heroSub() {
     return extra || '&nbsp;';
 }
 function pageWallet() {
-    $('page').innerHTML = `${launchNote() ? `<div class="card ac">${launchNote()}</div>` : ''}${WEB && !webSaved() ? `<div class="khint" id="wsave" style="cursor:pointer">${ic('info', 16)}<span>${t('WEB_NOT_SAVED')}</span></div>` : ''}<div class="hero">
+    const over = !isMain() && yes(S.info.can_switch); // основная сеть открыта: зовём туда (J-164)
+    $('page').innerHTML = `${over ? `<div class="card" style="border:1px solid var(--ac)"><b class="ac">${t('TEST_OVER')}</b><button class="btn" id="tomain" style="width:100%;margin-top:10px">${t('TEST_OVER_GO')}</button></div>` : ''}${launchNote() ? `<div class="card ac">${launchNote()}</div>` : ''}${WEB && !webSaved() ? `<div class="khint" id="wsave" style="cursor:pointer">${ic('info', 16)}<span>${t('WEB_NOT_SAVED')}</span></div>` : ''}<div class="hero">
     <div class="hero-top">${avatar(S.name, S.address, 30)}<span>${esc(S.name)}</span><span class="tagw">${esc(netName())}</span></div>
     <div class="hlbl">${t('BALANCE')}</div><div id="bal">${heroAmount()}</div>
     <div class="acts"><button class="pill" id="s">${ic('ne', 18)}${t('SEND')}</button><button class="pill" id="r">${ic('sw', 18)}${t('RECEIVE')}</button></div>
    </div>
    ${WEB ? `<div id="gift">${giftCard()}</div><div id="rfcard">${raffleCard()}</div>` : ''}
    <div class="card"><div class="ctitle"><b>${t('RECENT')}</b><span class="link" id="all">${t('ALL_ARROW')}</span></div><div id="recent">${historyRows(S.recent.slice(0, 10), false) || emptyHistory()}</div></div>`;
+    if (over)
+        $('tomain').onclick = () => askNetwork('mainnet');
     $('s').onclick = () => go('send');
     $('r').onclick = () => go('receive');
     $('all').onclick = () => go('history');

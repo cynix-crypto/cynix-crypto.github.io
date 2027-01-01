@@ -504,5 +504,7 @@
  "RF_CHECK_OK": "Zgadza się: ziarno pasuje do skrótu pokazanego przed losowaniem i daje tych samych zwycięzców.",
  "RF_CHECK_BAD": "Nie zgadza się! Ziarno lub zwycięzcy różnią się od obiecanych.",
  "RF_SEED_HASH": "Skrót ziarna",
- "RF_SEED_HINT": "Ziarno to losowa liczba, która decyduje, gdzie zatrzyma się koło. Powstało przed otwarciem zapisów i leży na naszym serwerze. Skrót widać od razu, a po losowaniu ziarno zostaje ujawnione: przycisk „Sprawdź” dowodzi, że go nie podmieniono."
+ "RF_SEED_HINT": "Ziarno to losowa liczba, która decyduje, gdzie zatrzyma się koło. Powstało przed otwarciem zapisów i leży na naszym serwerze. Skrót widać od razu, a po losowaniu ziarno zostaje ujawnione: przycisk „Sprawdź” dowodzi, że go nie podmieniono.",
+  "TEST_OVER": "To jest sieć testowa. Kopanie tutaj nie ma już sensu: te monety nie są nic warte. Przejdź do sieci głównej i utwórz tam portfel lub otwórz swój.",
+  "TEST_OVER_GO": "Przejdź do sieci głównej"
 }

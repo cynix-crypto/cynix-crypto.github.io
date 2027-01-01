@@ -504,5 +504,7 @@
  "RF_CHECK_OK": "Richtig: Der Seed passt zum vor der Ziehung gezeigten Hash und ergibt dieselben Gewinner.",
  "RF_CHECK_BAD": "Stimmt nicht überein! Seed oder Gewinner weichen vom Versprochenen ab.",
  "RF_SEED_HASH": "Seed-Hash",
- "RF_SEED_HINT": "Der Seed ist eine Zufallszahl, die entscheidet, wo das Rad stehen bleibt. Er wurde vor Beginn der Teilnahme erzeugt und liegt auf unserem Server. Der Hash ist sofort sichtbar, nach der Ziehung wird der Seed offengelegt: Die Schaltfläche „Prüfen“ beweist, dass er nicht ausgetauscht wurde."
+ "RF_SEED_HINT": "Der Seed ist eine Zufallszahl, die entscheidet, wo das Rad stehen bleibt. Er wurde vor Beginn der Teilnahme erzeugt und liegt auf unserem Server. Der Hash ist sofort sichtbar, nach der Ziehung wird der Seed offengelegt: Die Schaltfläche „Prüfen“ beweist, dass er nicht ausgetauscht wurde.",
+  "TEST_OVER": "Dies ist das Testnetz. Mining lohnt sich hier nicht mehr: Diese Coins sind nichts wert. Wechsle ins Hauptnetz und erstelle dort eine Wallet oder öffne deine.",
+  "TEST_OVER_GO": "Zum Hauptnetz"
 }

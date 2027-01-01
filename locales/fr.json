@@ -504,5 +504,7 @@
  "RF_CHECK_OK": "Correct : la graine correspond au hash affiché avant le tirage et donne les mêmes gagnants.",
  "RF_CHECK_BAD": "Ne correspond pas ! La graine ou les gagnants diffèrent de ce qui était promis.",
  "RF_SEED_HASH": "Hash de la graine",
- "RF_SEED_HINT": "La graine est un nombre aléatoire qui décide où la roue s’arrête. Elle a été créée avant l’ouverture des inscriptions et se trouve sur notre serveur. Le hash est visible dès le début, et la graine est révélée après le tirage : le bouton « Vérifier » prouve qu’elle n’a pas été remplacée."
+ "RF_SEED_HINT": "La graine est un nombre aléatoire qui décide où la roue s’arrête. Elle a été créée avant l’ouverture des inscriptions et se trouve sur notre serveur. Le hash est visible dès le début, et la graine est révélée après le tirage : le bouton « Vérifier » prouve qu’elle n’a pas été remplacée.",
+  "TEST_OVER": "Ceci est le réseau de test. Miner ici n'a plus de sens : ces pièces ne valent rien. Passez au réseau principal et créez-y un portefeuille ou ouvrez le vôtre.",
+  "TEST_OVER_GO": "Aller au réseau principal"
 }

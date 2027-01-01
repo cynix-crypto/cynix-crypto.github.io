@@ -504,5 +504,7 @@
  "RF_CHECK_OK": "Correcto: la semilla coincide con el hash mostrado antes del sorteo y da los mismos ganadores.",
  "RF_CHECK_BAD": "¡No coincide! La semilla o los ganadores difieren de lo prometido.",
  "RF_SEED_HASH": "Hash de la semilla",
- "RF_SEED_HINT": "La semilla es un número aleatorio que decide dónde se detiene la rueda. Se creó antes de abrir la inscripción y está en nuestro servidor. El hash se muestra desde el principio y tras el sorteo se revela la semilla: el botón «Comprobar» demuestra que no fue sustituida."
+ "RF_SEED_HINT": "La semilla es un número aleatorio que decide dónde se detiene la rueda. Se creó antes de abrir la inscripción y está en nuestro servidor. El hash se muestra desde el principio y tras el sorteo se revela la semilla: el botón «Comprobar» demuestra que no fue sustituida.",
+  "TEST_OVER": "Esta es la red de prueba. Minar aquí ya no tiene sentido: estas monedas no valen nada. Pasa a la red principal y crea allí un monedero o abre el tuyo.",
+  "TEST_OVER_GO": "Ir a la red principal"
 }

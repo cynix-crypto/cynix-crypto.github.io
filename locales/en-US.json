@@ -504,5 +504,7 @@
  "RF_CHECK_OK": "Correct: the seed matches the hash shown before the draw and gives the same winners.",
  "RF_CHECK_BAD": "Does not match! The seed or the winners differ from what was promised.",
  "RF_SEED_HASH": "Seed hash",
- "RF_SEED_HINT": "The seed is a random number that decides where the wheel stops. It was created before entries opened and is kept on our server. The hash is shown right away, and after the draw the seed is opened: the Check button proves it was not replaced."
+ "RF_SEED_HINT": "The seed is a random number that decides where the wheel stops. It was created before entries opened and is kept on our server. The hash is shown right away, and after the draw the seed is opened: the Check button proves it was not replaced.",
+  "TEST_OVER": "This is the test network. Mining here no longer makes sense: these coins are worth nothing. Switch to the main network and create a wallet there or open yours.",
+  "TEST_OVER_GO": "Go to the main network"
 }
